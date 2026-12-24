@@ -22,22 +22,22 @@ main{padding-bottom:70px}.hero{position:relative;min-height:440px;display:flex;a
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:760px){.nav{display:none}.mobile-menu{display:block}.head{height:66px}.hero{min-height:390px;padding:55px 0}.hero-inner{max-width:100%}#scene{width:100%;opacity:.35}.grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.stats{gap:17px}.section-head{align-items:start;flex-direction:column}.actions .btn{padding:8px 11px;font-size:12px}}
 
-/* Community + user submissions */
-.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}
+/* User submissions */
 .panel{background:linear-gradient(145deg,rgba(26,26,52,.94),rgba(17,17,34,.94));border:1px solid var(--line);border-radius:18px;padding:20px}
 .panel h3{font-size:17px;margin-bottom:5px}.muted{color:var(--dim);font-size:12px}
 .panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.community-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.community-card{background:#101023;border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
-.community-card h3{font-size:15px}.community-card p{color:var(--dim);font-size:12px;margin:4px 0 12px}
-.community-card .meta{font-size:11px;color:#c8b9ff}
+.feed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.feed-card{background:#101023;border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.feed-card h3{font-size:15px}.feed-card p{color:var(--dim);font-size:12px;margin:4px 0 12px}
+.feed-card .meta{font-size:11px;color:#c8b9ff}
 .upload-area{margin-top:42px}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}
 .modal.wide{width:min(600px,100%);max-height:90vh;overflow:auto}
 .field textarea,.field select{width:100%;padding:11px 13px;border:1px solid var(--line);background:#0b0b19;border-radius:11px;color:var(--ink);font:inherit;outline:none}
 .field textarea{min-height:130px;resize:vertical;direction:auto}
 .field textarea:focus,.field select:focus{border-color:var(--violet)}
 .inline-note{padding:10px 12px;border:1px solid #494078;background:#211a3e;border-radius:11px;color:#cbbaff;font-size:11px;margin-top:12px}
-@media(max-width:760px){.community-grid,.community-list{grid-template-columns:1fr}}
+@media(max-width:760px){.social-grid,.feed-list{grid-template-columns:1fr}}
 
 
 /* Aiverse visual refresh — refined surfaces, responsive navigation and accessible motion */
@@ -49,12 +49,12 @@ header{background:rgba(8,11,22,.82);border-bottom-color:rgba(151,169,215,.13)}
 .hero{min-height:480px;padding-top:82px;padding-bottom:72px}.hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}.hero-inner{max-width:700px}.eyebrow{background:rgba(48,43,91,.58);border-color:rgba(156,139,255,.32);box-shadow:0 8px 30px rgba(78,66,164,.12)}h1{font-weight:800;letter-spacing:-1.8px}h1 span{filter:drop-shadow(0 7px 20px rgba(95,164,255,.14))}.hero p{line-height:2}.stats{gap:34px}.stats>div{padding-right:14px;border-right:1px solid var(--line)}.stats>div:first-child{border:0;padding:0}
 section[id]{scroll-margin-top:100px}.section-head{margin:28px 0 17px}.section-head h2{letter-spacing:-.4px}.section-head p{margin-top:3px}.search-wrap{margin-top:18px}.search-wrap:before{content:"⌕"}#q,.field input,.field textarea,.field select{background:rgba(10,16,30,.78);border-color:rgba(132,151,194,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
 .grid{gap:17px}article,.panel{background:linear-gradient(145deg,rgba(23,33,57,.96),rgba(14,22,39,.96));border-color:rgba(131,151,195,.18);border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.10)}article{padding:21px}article:hover,.panel:hover{border-color:rgba(145,126,255,.48);box-shadow:var(--shadow)}article h2{font-size:18px;line-height:1.55}.tag{background:rgba(130,105,244,.16);border:1px solid rgba(151,132,255,.17)}pre{background:#090f1d;border-color:rgba(132,151,194,.18);border-radius:14px;line-height:1.9}article .row{align-items:center}.star{border-radius:10px;width:38px;height:38px;background:rgba(255,255,255,.035)}.star:hover{background:rgba(255,211,107,.10)}
-.community-grid{gap:17px}.panel{padding:22px}.community-card{background:rgba(9,15,28,.62);border-color:rgba(131,151,195,.17);border-radius:16px}.community-card:hover{border-color:rgba(145,126,255,.4)}.feature-strip{gap:16px;margin:55px 0}.feature{position:relative;overflow:hidden;padding:22px;border-radius:19px;background:linear-gradient(145deg,rgba(24,34,58,.88),rgba(13,21,38,.85));border-color:rgba(131,151,195,.17)}.feature:before{content:"";position:absolute;width:110px;height:110px;left:-42px;top:-50px;border-radius:50%;background:var(--glow);filter:blur(8px)}.feature .ico{position:relative;font-size:27px}.feature h3{font-size:16px}.feature p{line-height:1.9}
+.social-grid{gap:17px}.panel{padding:22px}.feed-card{background:rgba(9,15,28,.62);border-color:rgba(131,151,195,.17);border-radius:16px}.feed-card:hover{border-color:rgba(145,126,255,.4)}.feature-strip{gap:16px;margin:55px 0}.feature{position:relative;overflow:hidden;padding:22px;border-radius:19px;background:linear-gradient(145deg,rgba(24,34,58,.88),rgba(13,21,38,.85));border-color:rgba(131,151,195,.17)}.feature:before{content:"";position:absolute;width:110px;height:110px;left:-42px;top:-50px;border-radius:50%;background:var(--glow);filter:blur(8px)}.feature .ico{position:relative;font-size:27px}.feature h3{font-size:16px}.feature p{line-height:1.9}
 footer{border-color:rgba(131,151,195,.16);background:rgba(7,10,19,.35)}.modal{background:linear-gradient(145deg,#19233b,#10182a);border-color:rgba(145,126,255,.28)}.modal-backdrop{backdrop-filter:blur(12px)}.inline-note{background:rgba(64,54,112,.25);border-color:rgba(145,126,255,.25)}
 .theme-toggle{min-width:42px;padding:8px 10px}.mobile-menu{display:none}.toast{position:fixed;z-index:90;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:11px 17px;border-radius:13px;background:#202c47;border:1px solid rgba(137,160,220,.28);color:#fff;box-shadow:0 12px 35px #0006;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
 /* Light theme */
 body.light{--bg:#f4f6fc;--panel:#fff;--panel2:#edf1fb;--line:#dce3f2;--ink:#17213a;--dim:#64718b;--glow:rgba(111,102,230,.16);--surface:rgba(255,255,255,.88);--shadow:0 18px 45px rgba(36,52,94,.10);background:radial-gradient(ellipse at 82% -8%,rgba(133,119,255,.15),transparent 38%),#f4f6fc;color:var(--ink)}
-body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}body.light .nav.open{background:rgba(255,255,255,.98)}body.light .nav a{color:#34415d}body.light article,body.light .panel,body.light .feature{background:linear-gradient(145deg,#fff,#f8faff);border-color:#dce3f2}body.light pre{background:#f0f3fa;color:#293653;border-color:#dce3f2}body.light #q,body.light .field input,body.light .field textarea,body.light .field select{background:#fff;border-color:#dce3f2;color:#17213a}body.light .community-card{background:#f5f7fc;border-color:#dce3f2}body.light .modal{background:#fff;border-color:#dce3f2}body.light .tabs{background:#f0f2f9}body.light .tabs button.active{background:#e5e2ff;color:#41358b}body.light .field label{color:#4d5b78}body.light .stats b{color:#17213a}body.light footer{background:#edf1f9}body.light .user-pill{background:#eeebff;color:#4b3b9c;border-color:#d8d0ff}body.light .row button{background:#fff;border-color:#dce3f2;color:#596783}body.light .row button[aria-pressed=true]{color:white;background:linear-gradient(110deg,#8066ed,#4e8bdc)}
+body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}body.light .nav.open{background:rgba(255,255,255,.98)}body.light .nav a{color:#34415d}body.light article,body.light .panel,body.light .feature{background:linear-gradient(145deg,#fff,#f8faff);border-color:#dce3f2}body.light pre{background:#f0f3fa;color:#293653;border-color:#dce3f2}body.light #q,body.light .field input,body.light .field textarea,body.light .field select{background:#fff;border-color:#dce3f2;color:#17213a}body.light .feed-card{background:#f5f7fc;border-color:#dce3f2}body.light .modal{background:#fff;border-color:#dce3f2}body.light .tabs{background:#f0f2f9}body.light .tabs button.active{background:#e5e2ff;color:#41358b}body.light .field label{color:#4d5b78}body.light .stats b{color:#17213a}body.light footer{background:#edf1f9}body.light .user-pill{background:#eeebff;color:#4b3b9c;border-color:#d8d0ff}body.light .row button{background:#fff;border-color:#dce3f2;color:#596783}body.light .row button[aria-pressed=true]{color:white;background:linear-gradient(110deg,#8066ed,#4e8bdc)}
 @media(max-width:900px){.nav{gap:12px;font-size:12px}.actions{gap:6px}.actions>.btn{padding:8px 10px;font-size:12px}}
 @media(max-width:760px){.head{height:66px}.mobile-menu{display:inline-flex;align-items:center;justify-content:center}.nav{display:none;position:absolute;top:66px;right:18px;left:18px;padding:12px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(17,24,42,.98);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.nav.open{display:flex}.nav a{padding:10px 12px;border-radius:10px}.nav a:hover{background:rgba(130,105,244,.12)}.hero{min-height:410px;padding:58px 0}.hero-inner{max-width:100%}.stats{gap:13px;flex-wrap:wrap}.stats>div{font-size:11px;padding-right:10px}.stats b{font-size:17px}.section-head h2{font-size:21px}.feature-strip{margin:38px 0}.actions .user-pill{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -62,33 +62,10 @@ body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}b
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="logo" href="#top">Aiverse<span style="color:#52d5ff">.</span></a><nav class="nav" id="mainNav"><a href="#top">خانه</a><a href="#prompts">کتابخانه پرامپت</a><a href="#community">گروه‌ها و کانال‌ها</a><a href="#upload">ارسال پرامپت</a><a href="#features">امکانات</a></nav><div class="actions"><button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">☀️</button><button class="btn ghost mobile-menu" id="mobileMenu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="باز کردن فهرست">☰</button><span class="user-pill" id="userPill"></span><button class="btn ghost" id="loginBtn">ورود</button><button class="btn primary" id="signupBtn">ثبت‌نام رایگان</button><nav class="row" id="langs" style="margin:0"></nav></div></div></header>
+<header><div class="wrap head"><a class="logo" href="#top">Aiverse<span style="color:#52d5ff">.</span></a><nav class="nav" id="mainNav"><a href="#top">خانه</a><a href="#prompts">کتابخانه پرامپت</a><a href="#upload">ارسال پرامپت</a><a href="#features">امکانات</a></nav><div class="actions"><button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">☀️</button><button class="btn ghost mobile-menu" id="mobileMenu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="باز کردن فهرست">☰</button><span class="user-pill" id="userPill"></span><button class="btn ghost" id="loginBtn">ورود</button><button class="btn primary" id="signupBtn">ثبت‌نام رایگان</button><nav class="row" id="langs" style="margin:0"></nav></div></div></header>
 <main class="wrap" id="top">
 <section class="hero"><div id="scene" role="button" tabindex="0" aria-label="کره تعاملی؛ برای چرخاندن کلیک یا بکش" title="برای چرخاندن کره کلیک کن یا آن را بکش"></div><div class="hero-inner"><div class="eyebrow"><span class="dot"></span> کتابخانه هوشمند پرامپت‌ها</div><h1 id="title"></h1><p id="sub"></p><div class="hero-cta"><a class="btn primary" href="#prompts">کشف پرامپت‌ها <span>←</span></a><button class="btn" id="heroSignup">ساخت حساب رایگان</button></div><div class="stats"><div><b>+۸</b>پرامپت آماده</div><div><b>۵ دسته</b>برای هر نیاز</div><div><b>۳ زبان</b>فارسی، انگلیسی، روسی</div></div></div></section>
 <section id="prompts"><div class="section-head"><div><h2>از اینجا شروع کن ✨</h2><p>پرامپت مناسب رو پیدا کن و با یک کلیک کپی بگیر.</p></div></div><div class="search-wrap"><input id="q" type="search"></div><div class="row" id="cats"></div><div id="list" class="grid"></div></section>
-<section id="community" class="upload-area">
-  <div class="section-head">
-    <div><h2>جامعه Aiverse 🌐</h2><p>گروه بساز، کانال راه‌اندازی کن و با بقیه علاقه‌مندها ارتباط بگیر.</p></div>
-    <button class="btn primary" id="createCommunityBtn">＋ ساخت گروه یا کانال</button>
-  </div>
-  <div class="community-grid">
-    <div class="panel"><h3>👥 گروه‌های گفتگو</h3><p class="muted">برای پرسش‌وپاسخ، تبادل تجربه و همکاری روی ایده‌ها.</p><div class="panel-actions"><button class="btn" id="createGroupBtn">ساخت گروه جدید</button></div></div>
-    <div class="panel"><h3>📢 کانال‌های تخصصی</h3><p class="muted">پرامپت‌ها و مطالب منتخب خودت رو با دنبال‌کننده‌ها به اشتراک بذار.</p><div class="panel-actions"><button class="btn" id="createChannelBtn">ساخت کانال جدید</button></div></div>
-  </div>
-  <div class="panel" id="publicDiscovery" style="margin-top:16px">
-    <div class="section-head"><div><h2>🔎 جست‌وجوی گروه‌ها و کانال‌های عمومی</h2><p>تا ۱۰۰ نتیجه؛ جست‌وجو با نام، فیلتر دسته‌بندی و مرتب‌سازی بر اساس نام یا تعداد دنبال‌کننده.</p></div></div>
-    <div class="community-grid">
-      <div class="field"><label for="communitySearch">جست‌وجو بر اساس نام</label><input id="communitySearch" type="search" placeholder="نام گروه یا کانال..."></div>
-      <div class="field"><label for="discoveryCategory">دسته‌بندی</label><select id="discoveryCategory"><option value="">همه دسته‌بندی‌ها</option><option>عمومی</option><option>هوش مصنوعی</option><option>تولید محتوا</option><option>برنامه‌نویسی</option><option>طراحی و گرافیک</option><option>کسب‌وکار و بازاریابی</option><option>آموزش و یادگیری</option><option>سرگرمی و گیم</option><option>سایر</option></select></div>
-      <div class="field"><label for="discoveryType">نوع فضا</label><select id="discoveryType"><option value="">گروه و کانال</option><option value="group">فقط گروه‌ها</option><option value="channel">فقط کانال‌ها</option></select></div>
-      <div class="field"><label for="discoverySort">مرتب‌سازی</label><select id="discoverySort"><option value="followers_desc">بیشترین دنبال‌کننده</option><option value="followers_asc">کمترین دنبال‌کننده</option><option value="name_asc">نام: الف تا ی</option><option value="name_desc">نام: ی تا الف</option></select></div>
-    </div>
-    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted" id="discoveryCount">در حال آماده‌سازی فهرست...</span><button class="btn" id="clearDiscovery">پاک‌کردن فیلترها</button></div>
-    <div id="publicCommunityResults" class="community-list"></div>
-  </div>
-  <div class="section-head"><div><h2>گروه‌ها و کانال‌های تازه</h2><p>فضاهای پیش‌نمایش محلی؛ برای انتشار عمومی باید Supabase متصل باشد.</p></div></div>
-  <div id="communityList" class="community-list"></div>
-</section>
 <section id="upload" class="upload-area">
   <div class="section-head"><div><h2>پرامپتت رو منتشر کن 🚀</h2><p>پرامپت‌های کاربردی‌ات رو آپلود کن تا بقیه هم استفاده کنن.</p></div></div>
   <div class="panel">
@@ -102,12 +79,12 @@ body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}b
 
 <section id="socialHub" class="upload-area">
   <div class="section-head"><div><h2>پروفایل و اجتماع اعضا ✨</h2><p>پروفایل، دنبال‌کردن، تعامل و مدیریت محتوا</p></div></div>
-  <div class="community-grid">
+  <div class="social-grid">
     <div class="panel"><h3>👤 پروفایل من</h3><p class="muted" id="profileStatus">برای مشاهده و ویرایش پروفایل وارد حساب شو.</p><div class="panel-actions"><button class="btn" id="editProfileBtn">ویرایش پروفایل</button></div></div>
     <div class="panel"><h3>🛡️ مدیریت محتوا</h3><p class="muted" id="adminStatus">پنل مدیریت فقط برای حساب‌های دارای نقش مدیر فعال می‌شود.</p><div class="panel-actions"><button class="btn" id="adminRefreshBtn">بررسی گزارش‌ها</button></div></div>
   </div>
   <div class="panel" style="margin-top:14px"><h3>💬 تعامل با جامعه</h3><p class="muted">برای هر پرامپت امکان لایک، نظر و گزارش وجود دارد. فهرست اعضا و دنبال‌کردن نیز پس از اتصال دیتابیس فعال می‌شود.</p><div class="inline-note" id="backendStatus">برای فعال‌سازی واقعی، فایل راهنمای اتصال Supabase را اجرا کن و دو مقدار پروژه را در کد جایگزین کن.</div></div>
-  <div id="socialFeed" class="community-list"></div>
+  <div id="socialFeed" class="feed-list"></div>
 </section>
 <section class="feature-strip" id="features"><div class="feature"><div class="ico">⚡</div><h3>سریع و آماده استفاده</h3><p>به‌جای شروع از صفر، از پرامپت‌های آماده استفاده کن.</p></div><div class="feature"><div class="ico">🎯</div><h3>آماده استفاده</h3><p>پرامپت‌ها رو متناسب با پروژه‌ات انتخاب کن و سریع کپی بگیر.</p></div><div class="feature"><div class="ico">🌐</div><h3>چندزبانه</h3><p>بین زبان‌های مختلف جابه‌جا شو و راحت‌تر کار کن.</p></div></section>
 </main>
@@ -126,21 +103,6 @@ body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal"><button class="close" id="closeModal" aria-label="بستن">×</button><h2 id="authTitle">به Aiverse خوش اومدی</h2><p>برای ساختن، ذخیره‌کردن و مدیریت پرامپت‌هات وارد شو.</p><div class="tabs"><button id="tabLogin" class="active">ورود</button><button id="tabSignup">ثبت‌نام</button></div><form id="authForm"><div class="field" id="nameField" style="display:none"><label for="authName">نام نمایشی</label><input id="authName" autocomplete="name" placeholder="مثلاً یاسر"></div><div class="field"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div><div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="حداقل ۶ کاراکتر"></div><button class="submit" id="authSubmit" type="submit">ورود به حساب</button></form><div class="notice" id="authNotice">نسخه نمایشی: اطلاعات حساب فقط در همین مرورگر ذخیره می‌شود؛ رمز عبور ذخیره نمی‌شود.</div></div></div>
 
-<div class="modal-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle">
-  <div class="modal wide">
-    <button class="close" id="closeCommunity" aria-label="بستن">×</button>
-    <h2 id="communityTitle">ساخت فضای جدید</h2><p>یک گروه گفتگو یا کانال تخصصی بساز.</p>
-    <form id="communityForm">
-      <div class="field"><label for="communityType">نوع فضا</label><select id="communityType"><option value="group">گروه گفتگو</option><option value="channel">کانال</option></select></div>
-      <div class="field"><label for="communityName">نام</label><input id="communityName" required maxlength="45" placeholder="مثلاً Aiverse Creators"></div>
-      <div class="field"><label for="communityCategory">دسته‌بندی</label><select id="communityCategory"><option value="عمومی">عمومی</option><option value="هوش مصنوعی">هوش مصنوعی</option><option value="تولید محتوا">تولید محتوا</option><option value="برنامه‌نویسی">برنامه‌نویسی</option><option value="طراحی و گرافیک">طراحی و گرافیک</option><option value="کسب‌وکار و بازاریابی">کسب‌وکار و بازاریابی</option><option value="آموزش و یادگیری">آموزش و یادگیری</option><option value="سرگرمی و گیم">سرگرمی و گیم</option><option value="سایر">سایر</option></select></div>
-      <div class="field"><label for="communityDesc">توضیحات</label><textarea id="communityDesc" maxlength="240" placeholder="این فضا درباره چیه؟"></textarea></div>
-      <div class="inline-note" id="communityMemberPreview" aria-live="polite">👤 تعداد اعضا پس از ساخت: ۱ نفر (شما، سازنده فضا)</div>
-      <button class="submit" type="submit">ساخت گروه / کانال</button>
-      <div class="inline-note">در این نسخه، فضاها فقط در همین مرورگر ذخیره می‌شن و هنوز عمومی یا آنلاین نیستن.</div>
-    </form>
-  </div>
-</div>
 <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
   <div class="modal wide">
     <button class="close" id="closeUpload" aria-label="بستن">×</button>
@@ -229,7 +191,7 @@ async function loadLiveFeed(){
  if(!data?.length){backendMessage("هنوز پرامپت عمومی منتشر نشده است.");return}
  backendMessage("به دیتابیس آنلاین متصل هستی؛ محتوای منتشرشده برای همه اعضا قابل مشاهده است.");
  for(const item of data){
-  const card=document.createElement("article");card.className="community-card";
+  const card=document.createElement("article");card.className="feed-card";
   const h=document.createElement("h3");h.textContent=item.title;card.append(h);
   const meta=document.createElement("p");meta.textContent=`${item.category} · ${item.profiles?.display_name||"عضو Aiverse"}`;card.append(meta);
   const desc=document.createElement("p");desc.textContent=item.description||"";card.append(desc);
@@ -255,30 +217,6 @@ $("uploadForm").onsubmit=async e=>{
  const {error}=await db.from("prompts").insert(payload);if(error){alert(error.message);return}
  e.target.reset();hideModal("uploadModal");await loadLiveFeed();alert("پرامپتت آنلاین منتشر شد!");
 };
-$("communityForm").onsubmit=async e=>{
- if(!db){e.preventDefault();alert("ساخت گروه آنلاین غیرفعال است؛ ابتدا Supabase را متصل کن.");return}
- e.preventDefault();if(!liveUser){openAuth("login");return}
- const payload={owner_id:liveUser.id,type:$("communityType").value,name:$("communityName").value.trim(),category:$("communityCategory").value,description:$("communityDesc").value.trim(),is_public:true};
- const {data,error}=await db.from("communities").insert(payload).select().single();if(error){alert(error.message);return}
- // Owner membership is created securely by a database trigger; the browser cannot assign privileged roles.
- e.target.reset();hideModal("communityModal");await searchPublicCommunities();alert("فضای آنلاین ساخته شد و در دیتابیس ثبت شد.");
-};
-
-// Public groups/channels discovery: maximum 100 rows, searchable and sortable.
-let discoveryTimer=null;
-function localPublicCommunities(){return readStore("promptik_communities").map(x=>({...x,isLocal:true,category:x.category||"عمومی",membersCount:Number(x.membersCount||1),description:x.desc||""}))}
-function sortDiscovery(items){const mode=$("discoverySort").value;return items.sort((a,b)=>{if(mode==="name_asc")return a.name.localeCompare(b.name,"fa");if(mode==="name_desc")return b.name.localeCompare(a.name,"fa");if(mode==="followers_asc")return (a.membersCount||0)-(b.membersCount||0);return (b.membersCount||0)-(a.membersCount||0)})}
-function renderDiscovery(items){const box=$("publicCommunityResults");box.replaceChildren();const count=$("discoveryCount");count.textContent=`${items.length} نتیجه (حداکثر ۱۰۰ مورد)`;if(!items.length){const p=el("p","موردی پیدا نشد. عبارت یا فیلترها رو تغییر بده.",box);p.className="empty";return}
- items.forEach(item=>{const card=el("article","",box);card.className="community-card";el("div",item.type==="group"?"👥 گروه عمومی":"📢 کانال عمومی",card).className="meta";el("h3",item.name,card);el("p",item.description||item.desc||"بدون توضیحات",card);const details=el("div","",card);details.className="card-top";el("span",item.category||"عمومی",details).className="meta";el("span",`👤 ${(item.membersCount||0).toLocaleString("fa-IR")} دنبال‌کننده`,details).className="muted";const actions=el("div","",card);actions.className="panel-actions";const join=el("button",item.isMember?"عضو هستی ✓":"پیوستن",actions);join.className="btn primary";join.onclick=async()=>{if(!requireLogin())return;if(item.isLocal){const all=readStore("promptik_communities"),found=all.find(x=>x.id===item.id);if(found){found.joined=!found.joined;found.membersCount=Math.max(1,(found.membersCount||1)+(found.joined?1:-1));writeStore("promptik_communities",all);searchPublicCommunities()}return}if(!db||!liveUser){openAuth("login");return}if(item.isMember){const {error}=await db.from("community_members").delete().eq("community_id",item.id).eq("user_id",liveUser.id);if(error){alert(error.message);return}}else{const {error}=await db.from("community_members").upsert({community_id:item.id,user_id:liveUser.id,role:"member"},{onConflict:"community_id,user_id"});if(error){alert(error.message);return}}await searchPublicCommunities()};});
-}
-async function searchPublicCommunities(){const term=$("communitySearch").value.trim(),cat=$("discoveryCategory").value,type=$("discoveryType").value;let all=localPublicCommunities().filter(x=>(!term||x.name.toLocaleLowerCase().includes(term.toLocaleLowerCase()))&&(!cat||x.category===cat)&&(!type||x.type===type));
- if(db){let query=db.from("communities").select("id,type,name,description,category,created_at").eq("is_public",true).limit(100);if(term)query=query.ilike("name",`%${term.replace(/[%_]/g,"\\$&")}%`);if(cat)query=query.eq("category",cat);if(type)query=query.eq("type",type);const {data,error}=await query;if(error){backendMessage("خطا در جست‌وجوی فضاهای عمومی: "+error.message)}else{const ids=(data||[]).map(x=>x.id);const {data:counts,error:countError}=await db.rpc("get_public_community_member_counts",{p_community_ids:ids});if(countError){backendMessage("خطا در دریافت آمار عمومی اعضا.")}const countMap=new Map((counts||[]).map(x=>[x.community_id,Number(x.member_count||0)]));const remote=(data||[]).map(x=>({ ...x,isLocal:false,membersCount:countMap.get(x.id)||0,description:x.description||""}));const seen=new Set(all.map(x=>String(x.id)));all=all.concat(remote.filter(x=>!seen.has(String(x.id))))}}
- all=sortDiscovery(all).slice(0,100);renderDiscovery(all)}
-function scheduleDiscovery(){clearTimeout(discoveryTimer);discoveryTimer=setTimeout(searchPublicCommunities,220)}
-["communitySearch","discoveryCategory","discoveryType","discoverySort"].forEach(id=>$(id).addEventListener(id==="communitySearch"?"input":"change",scheduleDiscovery));
-$("clearDiscovery").onclick=()=>{$("communitySearch").value="";$("discoveryCategory").value="";$("discoveryType").value="";$("discoverySort").value="followers_desc";searchPublicCommunities()};
-searchPublicCommunities();
-
 refreshLiveSession();
 
 </script>
@@ -352,27 +290,12 @@ $("loginBtn").onclick=()=>openAuth("login");$("signupBtn").onclick=()=>openAuth(
 // Never create a client-side identity or treat localStorage as authentication.
 updateLiveHeader();
 
-// Local demo community spaces and user-submitted prompts
+// Local demo user-submitted prompts
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){alert("فضای ذخیره‌سازی مرورگر پر شده یا در دسترس نیست.");return false}}
-function currentMember(){return liveUser ? {id:liveUser.id,name:liveProfile?.display_name||liveUser.email} : null}
 function requireLogin(){if(!db){alert("برای این قابلیت ابتدا اتصال امن Supabase را فعال کن.");return false}if(!liveUser){openAuth("login");$("authNotice").textContent="برای ادامه، با حساب واقعی خودت وارد شو.";return false}return true}
 function showModal(id){$(id).classList.add("show");document.body.style.overflow="hidden"}
 function hideModal(id){$(id).classList.remove("show");document.body.style.overflow=""}
-function renderCommunities(){
-  const box=$("communityList"),items=readStore("promptik_communities");box.replaceChildren();
-  if(!items.length){const p=el("p","هنوز گروه یا کانالی ساخته نشده؛ اولین نفر باش!",box);p.className="empty";return}
-  items.slice().reverse().forEach(item=>{
-    const card=el("div","",box);card.className="community-card";
-    el("div",item.type==="group"?"👥 گروه گفتگو":"📢 کانال",card).className="meta";
-    el("h3",item.name,card);el("p",item.desc||"بدون توضیحات",card);
-    const foot=el("div","",card);foot.className="card-top";
-    el("span",item.owner||"عضو Aiverse",foot).className="muted";
-    el("span",`👥 ${(Number(item.membersCount)||1).toLocaleString("fa-IR")} ${item.type==="channel"?"دنبال‌کننده":"عضو"}`,foot).className="meta";
-    const join=el("button",item.joined?"عضو شدی ✓":"پیوستن",card);join.className="btn";join.style.marginTop="12px";
-    join.onclick=()=>{if(!requireLogin())return;const all=readStore("promptik_communities");const found=all.find(x=>x.id===item.id);if(found){if(found.joined){if(found.owner===currentMember()?.name){toast("سازنده فضا عضو اصلی است و از شمارش حذف نمی‌شود.");return}found.joined=false;found.membersCount=Math.max(1,(Number(found.membersCount)||1)-1)}else{found.joined=true;found.membersCount=(Number(found.membersCount)||1)+1}writeStore("promptik_communities",all);renderCommunities();searchPublicCommunities()}};
-  });
-}
 function renderUserPrompts(){
   const box=$("userPromptList"),items=readStore("promptik_user_prompts");box.replaceChildren();
   if(!items.length){const p=el("p","هنوز پرامپتی از طرف کاربران منتشر نشده؛ اولین پرامپت رو تو منتشر کن!",box);p.className="empty";return}
@@ -385,32 +308,16 @@ function renderUserPrompts(){
     const copy=el("button","کپی پرامپت",actions);copy.className="btn primary";copy.onclick=()=>navigator.clipboard.writeText(item.body).then(()=>{copy.textContent="کپی شد";setTimeout(()=>copy.textContent="کپی پرامپت",1300)},()=>copy.textContent="کپی نشد");
   });
 }
-function openCommunity(type){if(!requireLogin())return;$("communityType").value=type;updateCommunityMemberPreview();showModal("communityModal")}
-function updateCommunityMemberPreview(){const type=$("communityType").value;const label=type==="channel"?"دنبال‌کننده":"عضو";$("communityMemberPreview").textContent=`👤 تعداد ${label} پس از ساخت: ۱ نفر (شما، سازنده فضا)`}
-$("communityType").addEventListener("change",updateCommunityMemberPreview);
-$("createCommunityBtn").onclick=()=>openCommunity("group");
-$("createGroupBtn").onclick=()=>openCommunity("group");
-$("createChannelBtn").onclick=()=>openCommunity("channel");
 $("openUploadBtn").onclick=()=>{if(requireLogin())showModal("uploadModal")};
-$("closeCommunity").onclick=()=>hideModal("communityModal");
 $("closeUpload").onclick=()=>hideModal("uploadModal");
-$("communityModal").onclick=e=>{if(e.target===$("communityModal"))hideModal("communityModal")};
 $("uploadModal").onclick=e=>{if(e.target===$("uploadModal"))hideModal("uploadModal")};
-$("communityForm").onsubmit=async e=>{
-  e.preventDefault();if(!requireLogin())return;
-  const payload={owner_id:liveUser.id,type:$("communityType").value,name:$("communityName").value.trim(),category:$("communityCategory").value,description:$("communityDesc").value.trim(),is_public:true};
-  const {error}=await db.from("communities").insert(payload);
-  if(error){alert(error.message);return}
-  e.target.reset();hideModal("communityModal");await searchPublicCommunities();
-  toast(payload.type==="channel"?"کانال ساخته شد؛ شمارنده با ۱ دنبال‌کننده (سازنده) شروع می‌شود.":"گروه ساخته شد؛ شمارنده با ۱ عضو (سازنده) شروع می‌شود.");
-};
 $("uploadForm").onsubmit=e=>{
   e.preventDefault();if(!requireLogin())return;
-  const user=currentMember(),items=readStore("promptik_user_prompts");
+  const user={name:liveProfile?.display_name||liveUser.email},items=readStore("promptik_user_prompts");
   items.push({id:Date.now(),title:$("promptTitle").value.trim(),category:$("promptCategory").value,description:$("promptDescription").value.trim(),body:$("promptBody").value.trim(),author:user.name});
   if(writeStore("promptik_user_prompts",items)){e.target.reset();hideModal("uploadModal");renderUserPrompts()}
 };
-renderCommunities();renderUserPrompts();
+renderUserPrompts();
 
 // Interactive 3D particle globe: click to spin, drag to rotate
 try{
