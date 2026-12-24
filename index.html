@@ -170,6 +170,7 @@ body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}b
 // ===== Aiverse production backend (Supabase) =====
 // Add your Supabase Project URL and anon/publishable key below.
 // Never put a service_role key in browser code.
+const $=id=>document.getElementById(id);
 const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
 const backendConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
@@ -298,7 +299,6 @@ const P=[
 [5,["عکس سینمایی","Cinematic image","Кинокадр"],"Cinematic photo of {X}, soft rim light, 35mm lens, shallow depth of field, rich colors, highly detailed."],
 [5,["لوگوی مینیمال","Minimal logo","Минимальный логотип"],"Minimal flat vector logo for {X}, simple geometric shapes, two colors, plain background."]];
 
-const $=id=>document.getElementById(id);
 let lang="fa",cat=0;
 try{const s=localStorage.getItem("lang");if(UI[s])lang=s}catch(e){}
 
