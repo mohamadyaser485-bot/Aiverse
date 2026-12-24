@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiverse | کتابخانه هوشمند پرامپت‌ها</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090914;--panel:#131326;--panel2:#1a1a34;--line:#29294b;--ink:#f6f4ff;--dim:#a6a4c4;--violet:#9b7bff;--blue:#52d5ff;--glow:rgba(155,123,255,.22);color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 75% 0%,#211746 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.head{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font:700 23px Unbounded,sans-serif;direction:ltr;letter-spacing:-1.4px;background:linear-gradient(100deg,#fff 15%,var(--violet),var(--blue));-webkit-background-clip:text;color:transparent}.nav{display:flex;align-items:center;gap:24px;color:var(--dim);font-size:14px}.nav a:hover{color:white}.actions{display:flex;align-items:center;gap:9px}.btn{padding:10px 17px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:600;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--violet)}.btn.primary{background:linear-gradient(110deg,#8b68ff,#5c8dff);border:0;color:white;box-shadow:0 8px 26px var(--glow)}.btn.ghost{background:transparent}.mobile-menu{display:none}
+main{padding-bottom:70px}.hero{position:relative;min-height:440px;display:flex;align-items:center;overflow:hidden;padding:70px 0 52px}.hero:before{content:"";position:absolute;width:420px;height:420px;left:2%;top:0;background:radial-gradient(circle,var(--glow),transparent 68%);pointer-events:none}.hero-inner{position:relative;z-index:2;max-width:670px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #494078;background:#211a3e;border-radius:30px;color:#cbbaff;font-size:12px;margin-bottom:20px}.dot{width:7px;height:7px;border-radius:50%;background:#65e6c1;box-shadow:0 0 12px #65e6c1}h1{font-size:clamp(34px,5.2vw,58px);line-height:1.35;letter-spacing:-1.5px;max-width:680px}h1 span{background:linear-gradient(100deg,#b79cff,#65d8ff);-webkit-background-clip:text;color:transparent}.hero p{color:var(--dim);font-size:17px;margin:17px 0 25px;max-width:560px}.hero-cta{display:flex;gap:10px;flex-wrap:wrap}.hero-cta .btn{padding:12px 20px}#scene{position:absolute;inset:0 0 0 auto;width:55%;opacity:.9;pointer-events:auto;z-index:1;cursor:grab;touch-action:pan-y}#scene:active{cursor:grabbing}#scene canvas{display:block;width:100%;height:100%;outline:none}
+/* Reliable visual fallback when the external 3D library is unavailable */
+.globe-fallback{position:absolute;width:min(34vw,330px);aspect-ratio:1;right:9%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#c9b9ff 0,#8d70e8 12%,#4c3b9b 38%,#171c48 72%,#080b20 100%);box-shadow:inset -24px -18px 45px #050719, inset 12px 10px 24px #d4c7ff88,0 0 45px #8e73ff66;overflow:hidden;cursor:grab;transition:filter .25s}
+.globe-fallback:before,.globe-fallback:after{content:"";position:absolute;inset:8%;border:1px solid #a9a0ff88;border-radius:50%;transform:rotate(-25deg) scaleX(.42);box-shadow:0 0 18px #70d7ff55}
+.globe-fallback:after{transform:rotate(55deg) scaleX(.72);border-color:#72d7ff88}
+.globe-fallback.spinning{animation:globeSpin 2.4s linear infinite}
+@keyframes globeSpin{to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:760px){.globe-fallback{width:min(58vw,260px);right:4%;opacity:.62}}.stats{display:flex;gap:28px;margin-top:35px;color:var(--dim);font-size:13px}.stats b{display:block;color:white;font-size:19px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:20px 0}.section-head h2{font-size:23px}.section-head p{color:var(--dim);font-size:13px}.search-wrap{position:relative;margin:20px 0 15px}.search-wrap:before{content:"⌕";position:absolute;right:17px;top:5px;font-size:27px;color:var(--dim)}#q{width:100%;padding:15px 52px 15px 16px;background:rgba(19,19,38,.9);border:1px solid var(--line);border-radius:16px;outline:none;transition:.2s}#q:focus{border-color:var(--violet);box-shadow:0 0 0 4px var(--glow)}.row{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.row button{padding:8px 15px;border-radius:30px;background:var(--panel);border:1px solid var(--line);color:var(--dim);font-size:13px}.row button[aria-pressed=true]{background:linear-gradient(110deg,#8b68ff,#5c8dff);border-color:transparent;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}article{background:linear-gradient(145deg,rgba(26,26,52,.94),rgba(17,17,34,.94));border:1px solid var(--line);border-radius:18px;padding:20px;transition:.22s;min-width:0}article:hover{transform:translateY(-3px);border-color:#6555a3;box-shadow:0 12px 35px rgba(0,0,0,.2)}article h2{font-size:17px;margin-bottom:3px}article p{color:var(--dim);font-size:12px}.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;color:#c8b9ff;background:#2a2148;padding:4px 9px;border-radius:20px}.star{background:transparent;color:#77758f;font-size:20px;padding:0 5px}.star.active{color:#ffd36b}pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0b19;border:1px solid #292944;border-radius:12px;padding:14px;margin:14px 0;font:13px/1.8 ui-monospace,Consolas,monospace;color:#d9d5f4;min-height:76px}article .row{margin-bottom:0}article .row button{border-radius:10px;background:#282044;color:#eee}.empty{text-align:center;padding:35px;color:var(--dim);grid-column:1/-1}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:45px 0}.feature{padding:18px;border:1px solid var(--line);background:rgba(19,19,38,.7);border-radius:16px}.feature .ico{font-size:23px}.feature h3{font-size:15px;margin:7px 0}.feature p{font-size:12px;color:var(--dim)}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:12px}.foot-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(4,4,12,.76);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(430px,100%);background:#15152b;border:1px solid #39365d;border-radius:22px;padding:25px;box-shadow:0 25px 90px #0009;position:relative}.close{position:absolute;left:17px;top:14px;background:transparent;color:var(--dim);font-size:25px}.modal h2{font-size:23px}.modal>p{color:var(--dim);font-size:13px;margin:4px 0 18px}.tabs{display:flex;background:#0c0c1a;padding:4px;border-radius:12px;margin-bottom:17px}.tabs button{flex:1;padding:8px;background:transparent;color:var(--dim);border-radius:9px}.tabs button.active{background:#302650;color:white}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#c8c4df;margin-bottom:6px}.field input{width:100%;padding:11px 13px;border:1px solid var(--line);background:#0b0b19;border-radius:11px;outline:none}.field input:focus{border-color:var(--violet)}.submit{width:100%;margin-top:10px;padding:12px;border-radius:11px;background:linear-gradient(110deg,#8b68ff,#5c8dff);font-weight:700}.notice{font-size:11px;color:var(--dim);margin-top:12px}.user-pill{display:none;background:#24203e;border:1px solid #484071;padding:8px 12px;border-radius:25px;font-size:12px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){.nav{display:none}.mobile-menu{display:block}.head{height:66px}.hero{min-height:390px;padding:55px 0}.hero-inner{max-width:100%}#scene{width:100%;opacity:.35}.grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.stats{gap:17px}.section-head{align-items:start;flex-direction:column}.actions .btn{padding:8px 11px;font-size:12px}}
+
+/* Community + user submissions */
+.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}
+.panel{background:linear-gradient(145deg,rgba(26,26,52,.94),rgba(17,17,34,.94));border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{font-size:17px;margin-bottom:5px}.muted{color:var(--dim);font-size:12px}
+.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.community-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.community-card{background:#101023;border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.community-card h3{font-size:15px}.community-card p{color:var(--dim);font-size:12px;margin:4px 0 12px}
+.community-card .meta{font-size:11px;color:#c8b9ff}
+.upload-area{margin-top:42px}
+.modal.wide{width:min(600px,100%);max-height:90vh;overflow:auto}
+.field textarea,.field select{width:100%;padding:11px 13px;border:1px solid var(--line);background:#0b0b19;border-radius:11px;color:var(--ink);font:inherit;outline:none}
+.field textarea{min-height:130px;resize:vertical;direction:auto}
+.field textarea:focus,.field select:focus{border-color:var(--violet)}
+.inline-note{padding:10px 12px;border:1px solid #494078;background:#211a3e;border-radius:11px;color:#cbbaff;font-size:11px;margin-top:12px}
+@media(max-width:760px){.community-grid,.community-list{grid-template-columns:1fr}}
+
+
+/* Aiverse visual refresh — refined surfaces, responsive navigation and accessible motion */
+:root{--bg:#080b16;--panel:#11182a;--panel2:#19233a;--line:#263451;--ink:#f4f7ff;--dim:#a6b2cc;--violet:#9b83ff;--blue:#57d7ed;--glow:rgba(117,111,255,.22);--surface:rgba(16,24,43,.82);--shadow:0 18px 55px rgba(0,0,0,.24)}
+body{background:radial-gradient(ellipse at 82% -8%,rgba(85,77,180,.28),transparent 38%),radial-gradient(ellipse at 8% 38%,rgba(30,143,173,.10),transparent 32%),var(--bg)}
+header{background:rgba(8,11,22,.82);border-bottom-color:rgba(151,169,215,.13)}
+.head{min-height:76px}.logo{font-size:25px;filter:drop-shadow(0 5px 16px rgba(125,112,255,.18))}.nav{gap:20px}.nav a{position:relative;padding:8px 0}.nav a:after{content:"";position:absolute;right:0;bottom:0;width:0;height:2px;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--blue));transition:width .2s}.nav a:hover:after{width:100%}
+.btn{border-color:rgba(148,164,205,.18);box-shadow:0 5px 16px rgba(0,0,0,.08)}.btn.primary{background:linear-gradient(115deg,#8268f4,#438edc);box-shadow:0 9px 28px rgba(104,104,245,.25)}.btn:active{transform:translateY(0) scale(.98)}
+.hero{min-height:480px;padding-top:82px;padding-bottom:72px}.hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}.hero-inner{max-width:700px}.eyebrow{background:rgba(48,43,91,.58);border-color:rgba(156,139,255,.32);box-shadow:0 8px 30px rgba(78,66,164,.12)}h1{font-weight:800;letter-spacing:-1.8px}h1 span{filter:drop-shadow(0 7px 20px rgba(95,164,255,.14))}.hero p{line-height:2}.stats{gap:34px}.stats>div{padding-right:14px;border-right:1px solid var(--line)}.stats>div:first-child{border:0;padding:0}
+section[id]{scroll-margin-top:100px}.section-head{margin:28px 0 17px}.section-head h2{letter-spacing:-.4px}.section-head p{margin-top:3px}.search-wrap{margin-top:18px}.search-wrap:before{content:"⌕"}#q,.field input,.field textarea,.field select{background:rgba(10,16,30,.78);border-color:rgba(132,151,194,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.grid{gap:17px}article,.panel{background:linear-gradient(145deg,rgba(23,33,57,.96),rgba(14,22,39,.96));border-color:rgba(131,151,195,.18);border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.10)}article{padding:21px}article:hover,.panel:hover{border-color:rgba(145,126,255,.48);box-shadow:var(--shadow)}article h2{font-size:18px;line-height:1.55}.tag{background:rgba(130,105,244,.16);border:1px solid rgba(151,132,255,.17)}pre{background:#090f1d;border-color:rgba(132,151,194,.18);border-radius:14px;line-height:1.9}article .row{align-items:center}.star{border-radius:10px;width:38px;height:38px;background:rgba(255,255,255,.035)}.star:hover{background:rgba(255,211,107,.10)}
+.community-grid{gap:17px}.panel{padding:22px}.community-card{background:rgba(9,15,28,.62);border-color:rgba(131,151,195,.17);border-radius:16px}.community-card:hover{border-color:rgba(145,126,255,.4)}.feature-strip{gap:16px;margin:55px 0}.feature{position:relative;overflow:hidden;padding:22px;border-radius:19px;background:linear-gradient(145deg,rgba(24,34,58,.88),rgba(13,21,38,.85));border-color:rgba(131,151,195,.17)}.feature:before{content:"";position:absolute;width:110px;height:110px;left:-42px;top:-50px;border-radius:50%;background:var(--glow);filter:blur(8px)}.feature .ico{position:relative;font-size:27px}.feature h3{font-size:16px}.feature p{line-height:1.9}
+footer{border-color:rgba(131,151,195,.16);background:rgba(7,10,19,.35)}.modal{background:linear-gradient(145deg,#19233b,#10182a);border-color:rgba(145,126,255,.28)}.modal-backdrop{backdrop-filter:blur(12px)}.inline-note{background:rgba(64,54,112,.25);border-color:rgba(145,126,255,.25)}
+.theme-toggle{min-width:42px;padding:8px 10px}.mobile-menu{display:none}.toast{position:fixed;z-index:90;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:11px 17px;border-radius:13px;background:#202c47;border:1px solid rgba(137,160,220,.28);color:#fff;box-shadow:0 12px 35px #0006;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Light theme */
+body.light{--bg:#f4f6fc;--panel:#fff;--panel2:#edf1fb;--line:#dce3f2;--ink:#17213a;--dim:#64718b;--glow:rgba(111,102,230,.16);--surface:rgba(255,255,255,.88);--shadow:0 18px 45px rgba(36,52,94,.10);background:radial-gradient(ellipse at 82% -8%,rgba(133,119,255,.15),transparent 38%),#f4f6fc;color:var(--ink)}
+body.light header{background:rgba(247,249,255,.88);border-bottom-color:#dce3f2}body.light .nav.open{background:rgba(255,255,255,.98)}body.light .nav a{color:#34415d}body.light article,body.light .panel,body.light .feature{background:linear-gradient(145deg,#fff,#f8faff);border-color:#dce3f2}body.light pre{background:#f0f3fa;color:#293653;border-color:#dce3f2}body.light #q,body.light .field input,body.light .field textarea,body.light .field select{background:#fff;border-color:#dce3f2;color:#17213a}body.light .community-card{background:#f5f7fc;border-color:#dce3f2}body.light .modal{background:#fff;border-color:#dce3f2}body.light .tabs{background:#f0f2f9}body.light .tabs button.active{background:#e5e2ff;color:#41358b}body.light .field label{color:#4d5b78}body.light .stats b{color:#17213a}body.light footer{background:#edf1f9}body.light .user-pill{background:#eeebff;color:#4b3b9c;border-color:#d8d0ff}body.light .row button{background:#fff;border-color:#dce3f2;color:#596783}body.light .row button[aria-pressed=true]{color:white;background:linear-gradient(110deg,#8066ed,#4e8bdc)}
+@media(max-width:900px){.nav{gap:12px;font-size:12px}.actions{gap:6px}.actions>.btn{padding:8px 10px;font-size:12px}}
+@media(max-width:760px){.head{height:66px}.mobile-menu{display:inline-flex;align-items:center;justify-content:center}.nav{display:none;position:absolute;top:66px;right:18px;left:18px;padding:12px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(17,24,42,.98);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.nav.open{display:flex}.nav a{padding:10px 12px;border-radius:10px}.nav a:hover{background:rgba(130,105,244,.12)}.hero{min-height:410px;padding:58px 0}.hero-inner{max-width:100%}.stats{gap:13px;flex-wrap:wrap}.stats>div{font-size:11px;padding-right:10px}.stats b{font-size:17px}.section-head h2{font-size:21px}.feature-strip{margin:38px 0}.actions .user-pill{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap head"><a class="logo" href="#top">Aiverse<span style="color:#52d5ff">.</span></a><nav class="nav" id="mainNav"><a href="#top">خانه</a><a href="#prompts">کتابخانه پرامپت</a><a href="#community">گروه‌ها و کانال‌ها</a><a href="#upload">ارسال پرامپت</a><a href="#features">امکانات</a></nav><div class="actions"><button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">☀️</button><button class="btn ghost mobile-menu" id="mobileMenu" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="باز کردن فهرست">☰</button><span class="user-pill" id="userPill"></span><button class="btn ghost" id="loginBtn">ورود</button><button class="btn primary" id="signupBtn">ثبت‌نام رایگان</button><nav class="row" id="langs" style="margin:0"></nav></div></div></header>
+<main class="wrap" id="top">
+<section class="hero"><div id="scene" role="button" tabindex="0" aria-label="کره تعاملی؛ برای چرخاندن کلیک یا بکش" title="برای چرخاندن کره کلیک کن یا آن را بکش"></div><div class="hero-inner"><div class="eyebrow"><span class="dot"></span> کتابخانه هوشمند پرامپت‌ها</div><h1 id="title"></h1><p id="sub"></p><div class="hero-cta"><a class="btn primary" href="#prompts">کشف پرامپت‌ها <span>←</span></a><button class="btn" id="heroSignup">ساخت حساب رایگان</button></div><div class="stats"><div><b>+۸</b>پرامپت آماده</div><div><b>۵ دسته</b>برای هر نیاز</div><div><b>۳ زبان</b>فارسی، انگلیسی، روسی</div></div></div></section>
+<section id="prompts"><div class="section-head"><div><h2>از اینجا شروع کن ✨</h2><p>پرامپت مناسب رو پیدا کن و با یک کلیک کپی بگیر.</p></div></div><div class="search-wrap"><input id="q" type="search"></div><div class="row" id="cats"></div><div id="list" class="grid"></div></section>
+<section id="community" class="upload-area">
+  <div class="section-head">
+    <div><h2>جامعه Aiverse 🌐</h2><p>گروه بساز، کانال راه‌اندازی کن و با بقیه علاقه‌مندها ارتباط بگیر.</p></div>
+    <button class="btn primary" id="createCommunityBtn">＋ ساخت گروه یا کانال</button>
+  </div>
+  <div class="community-grid">
+    <div class="panel"><h3>👥 گروه‌های گفتگو</h3><p class="muted">برای پرسش‌وپاسخ، تبادل تجربه و همکاری روی ایده‌ها.</p><div class="panel-actions"><button class="btn" id="createGroupBtn">ساخت گروه جدید</button></div></div>
+    <div class="panel"><h3>📢 کانال‌های تخصصی</h3><p class="muted">پرامپت‌ها و مطالب منتخب خودت رو با دنبال‌کننده‌ها به اشتراک بذار.</p><div class="panel-actions"><button class="btn" id="createChannelBtn">ساخت کانال جدید</button></div></div>
+  </div>
+  <div class="panel" id="publicDiscovery" style="margin-top:16px">
+    <div class="section-head"><div><h2>🔎 جست‌وجوی گروه‌ها و کانال‌های عمومی</h2><p>تا ۱۰۰ نتیجه؛ جست‌وجو با نام، فیلتر دسته‌بندی و مرتب‌سازی بر اساس نام یا تعداد دنبال‌کننده.</p></div></div>
+    <div class="community-grid">
+      <div class="field"><label for="communitySearch">جست‌وجو بر اساس نام</label><input id="communitySearch" type="search" placeholder="نام گروه یا کانال..."></div>
+      <div class="field"><label for="discoveryCategory">دسته‌بندی</label><select id="discoveryCategory"><option value="">همه دسته‌بندی‌ها</option><option>عمومی</option><option>هوش مصنوعی</option><option>تولید محتوا</option><option>برنامه‌نویسی</option><option>طراحی و گرافیک</option><option>کسب‌وکار و بازاریابی</option><option>آموزش و یادگیری</option><option>سرگرمی و گیم</option><option>سایر</option></select></div>
+      <div class="field"><label for="discoveryType">نوع فضا</label><select id="discoveryType"><option value="">گروه و کانال</option><option value="group">فقط گروه‌ها</option><option value="channel">فقط کانال‌ها</option></select></div>
+      <div class="field"><label for="discoverySort">مرتب‌سازی</label><select id="discoverySort"><option value="followers_desc">بیشترین دنبال‌کننده</option><option value="followers_asc">کمترین دنبال‌کننده</option><option value="name_asc">نام: الف تا ی</option><option value="name_desc">نام: ی تا الف</option></select></div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted" id="discoveryCount">در حال آماده‌سازی فهرست...</span><button class="btn" id="clearDiscovery">پاک‌کردن فیلترها</button></div>
+    <div id="publicCommunityResults" class="community-list"></div>
+  </div>
+  <div class="section-head"><div><h2>گروه‌ها و کانال‌های تازه</h2><p>فضاهای پیش‌نمایش محلی؛ برای انتشار عمومی باید Supabase متصل باشد.</p></div></div>
+  <div id="communityList" class="community-list"></div>
+</section>
+<section id="upload" class="upload-area">
+  <div class="section-head"><div><h2>پرامپتت رو منتشر کن 🚀</h2><p>پرامپت‌های کاربردی‌ات رو آپلود کن تا بقیه هم استفاده کنن.</p></div></div>
+  <div class="panel">
+    <h3>✍️ ارسال پرامپت جدید</h3>
+    <p class="muted">عنوان، دسته‌بندی و متن پرامپت رو وارد کن. بعد از ثبت، در بخش «پرامپت‌های کاربران» نمایش داده می‌شه.</p>
+    <div class="panel-actions"><button class="btn primary" id="openUploadBtn">＋ آپلود پرامپت</button></div>
+  </div>
+  <div class="section-head"><div><h2>پرامپت‌های کاربران</h2><p>محتوای به‌اشتراک‌گذاشته‌شده توسط اعضای Aiverse.</p></div></div>
+  <div id="userPromptList" class="grid"></div>
+</section>
+
+<section id="socialHub" class="upload-area">
+  <div class="section-head"><div><h2>پروفایل و اجتماع اعضا ✨</h2><p>پروفایل، دنبال‌کردن، تعامل و مدیریت محتوا</p></div></div>
+  <div class="community-grid">
+    <div class="panel"><h3>👤 پروفایل من</h3><p class="muted" id="profileStatus">برای مشاهده و ویرایش پروفایل وارد حساب شو.</p><div class="panel-actions"><button class="btn" id="editProfileBtn">ویرایش پروفایل</button></div></div>
+    <div class="panel"><h3>🛡️ مدیریت محتوا</h3><p class="muted" id="adminStatus">پنل مدیریت فقط برای حساب‌های دارای نقش مدیر فعال می‌شود.</p><div class="panel-actions"><button class="btn" id="adminRefreshBtn">بررسی گزارش‌ها</button></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>💬 تعامل با جامعه</h3><p class="muted">برای هر پرامپت امکان لایک، نظر و گزارش وجود دارد. فهرست اعضا و دنبال‌کردن نیز پس از اتصال دیتابیس فعال می‌شود.</p><div class="inline-note" id="backendStatus">برای فعال‌سازی واقعی، فایل راهنمای اتصال Supabase را اجرا کن و دو مقدار پروژه را در کد جایگزین کن.</div></div>
+  <div id="socialFeed" class="community-list"></div>
+</section>
+<section class="feature-strip" id="features"><div class="feature"><div class="ico">⚡</div><h3>سریع و آماده استفاده</h3><p>به‌جای شروع از صفر، از پرامپت‌های آماده استفاده کن.</p></div><div class="feature"><div class="ico">🎯</div><h3>آماده استفاده</h3><p>پرامپت‌ها رو متناسب با پروژه‌ات انتخاب کن و سریع کپی بگیر.</p></div><div class="feature"><div class="ico">🌐</div><h3>چندزبانه</h3><p>بین زبان‌های مختلف جابه‌جا شو و راحت‌تر کار کن.</p></div></section>
+</main>
+<footer>
+  <div class="wrap" style="padding-top:22px;padding-bottom:18px">
+    <div class="support-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel,rgba(255,255,255,.035))">
+      <div><strong style="display:block;font-size:16px;margin-bottom:4px">پشتیبانی Aiverse</strong><span class="muted" style="font-size:13px">برای راهنمایی و پیگیری با ما تماس بگیر.</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn" href="tel:09107498599" aria-label="تماس با پشتیبانی اول">☎ 09107498599</a>
+        <a class="btn" href="tel:09012036180" aria-label="تماس با پشتیبانی دوم">☎ 09012036180</a>
+      </div>
+    </div>
+    <div class="foot-inner"><span class="logo" style="font-size:17px">Aiverse.</span><span id="foot"></span><span>ساخته‌شده برای ایده‌های بزرگ ✦</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal"><button class="close" id="closeModal" aria-label="بستن">×</button><h2 id="authTitle">به Aiverse خوش اومدی</h2><p>برای ساختن، ذخیره‌کردن و مدیریت پرامپت‌هات وارد شو.</p><div class="tabs"><button id="tabLogin" class="active">ورود</button><button id="tabSignup">ثبت‌نام</button></div><form id="authForm"><div class="field" id="nameField" style="display:none"><label for="authName">نام نمایشی</label><input id="authName" autocomplete="name" placeholder="مثلاً یاسر"></div><div class="field"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div><div class="field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="حداقل ۶ کاراکتر"></div><button class="submit" id="authSubmit" type="submit">ورود به حساب</button></form><div class="notice" id="authNotice">نسخه نمایشی: اطلاعات حساب فقط در همین مرورگر ذخیره می‌شود؛ رمز عبور ذخیره نمی‌شود.</div></div></div>
+
+<div class="modal-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="communityTitle">
+  <div class="modal wide">
+    <button class="close" id="closeCommunity" aria-label="بستن">×</button>
+    <h2 id="communityTitle">ساخت فضای جدید</h2><p>یک گروه گفتگو یا کانال تخصصی بساز.</p>
+    <form id="communityForm">
+      <div class="field"><label for="communityType">نوع فضا</label><select id="communityType"><option value="group">گروه گفتگو</option><option value="channel">کانال</option></select></div>
+      <div class="field"><label for="communityName">نام</label><input id="communityName" required maxlength="45" placeholder="مثلاً Aiverse Creators"></div>
+      <div class="field"><label for="communityCategory">دسته‌بندی</label><select id="communityCategory"><option value="عمومی">عمومی</option><option value="هوش مصنوعی">هوش مصنوعی</option><option value="تولید محتوا">تولید محتوا</option><option value="برنامه‌نویسی">برنامه‌نویسی</option><option value="طراحی و گرافیک">طراحی و گرافیک</option><option value="کسب‌وکار و بازاریابی">کسب‌وکار و بازاریابی</option><option value="آموزش و یادگیری">آموزش و یادگیری</option><option value="سرگرمی و گیم">سرگرمی و گیم</option><option value="سایر">سایر</option></select></div>
+      <div class="field"><label for="communityDesc">توضیحات</label><textarea id="communityDesc" maxlength="240" placeholder="این فضا درباره چیه؟"></textarea></div>
+      <div class="inline-note" id="communityMemberPreview" aria-live="polite">👤 تعداد اعضا پس از ساخت: ۱ نفر (شما، سازنده فضا)</div>
+      <button class="submit" type="submit">ساخت گروه / کانال</button>
+      <div class="inline-note">در این نسخه، فضاها فقط در همین مرورگر ذخیره می‌شن و هنوز عمومی یا آنلاین نیستن.</div>
+    </form>
+  </div>
+</div>
+<div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+  <div class="modal wide">
+    <button class="close" id="closeUpload" aria-label="بستن">×</button>
+    <h2 id="uploadTitle">انتشار پرامپت جدید</h2><p>دانشت رو با جامعه Aiverse به اشتراک بذار.</p>
+    <form id="uploadForm">
+      <div class="field"><label for="promptTitle">عنوان پرامپت</label><input id="promptTitle" required maxlength="70" placeholder="مثلاً سناریونویس حرفه‌ای ریلز"></div>
+      <div class="field"><label for="promptCategory">دسته‌بندی</label><select id="promptCategory"><option>تولید محتوا</option><option>برنامه‌نویسی</option><option>آموزش و یادگیری</option><option>بازاریابی</option><option>تصویرسازی</option><option>سایر</option></select></div>
+      <div class="field"><label for="promptDescription">توضیح کوتاه</label><input id="promptDescription" maxlength="160" placeholder="این پرامپت چه کاری انجام می‌ده؟"></div>
+      <div class="field"><label for="promptBody">متن پرامپت</label><textarea id="promptBody" required maxlength="10000" placeholder="متن کامل پرامپت رو اینجا بنویس..."></textarea></div>
+      <button class="submit" type="submit">انتشار پرامپت</button>
+      <div class="inline-note">نسخه نمایشی: پرامپت‌ها فقط در حافظه مرورگر همین دستگاه ذخیره می‌شن. برای انتشار عمومی به سرور و سیستم مدیریت محتوا نیاز داریم.</div>
+    </form>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true">
+ <div class="modal wide"><button class="close" id="closeProfile">×</button><h2>ویرایش پروفایل</h2>
+ <form id="profileForm"><div class="field"><label for="profileName">نام نمایشی</label><input id="profileName" maxlength="40" required></div>
+ <div class="field"><label for="profileBio">درباره من</label><textarea id="profileBio" maxlength="240" placeholder="کمی درباره خودت بنویس"></textarea></div>
+ <div class="field"><label for="profileAvatar">لینک تصویر پروفایل (اختیاری)</label><input id="profileAvatar" type="url" placeholder="https://..."></div>
+ <button class="submit" type="submit">ذخیره پروفایل</button></form></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== Aiverse production backend (Supabase) =====
+// Add your Supabase Project URL and anon/publishable key below.
+// Never put a service_role key in browser code.
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const backendConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const db = backendConfigured && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let liveUser=null, liveProfile=null;
+
+function backendMessage(msg){const n=$("backendStatus");if(n)n.textContent=msg}
+async function loadLiveProfile(){
+ if(!db||!liveUser)return;
+ const {data,error}=await db.from("profiles").select("*").eq("id",liveUser.id).maybeSingle();
+ if(error){console.error(error);return}
+ liveProfile=data;
+ $("profileStatus").textContent=data?`${data.display_name}${data.bio?" — "+data.bio:""}`:"پروفایل هنوز تکمیل نشده است.";
+ $("adminStatus").textContent=data?.role==="admin"?"دسترسی مدیر فعال است.":"حساب شما دسترسی مدیر ندارد.";
+}
+function updateLiveHeader(){
+ if(liveUser){
+  $("userPill").textContent="سلام، "+(liveProfile?.display_name||liveUser.email);
+  $("userPill").style.display="inline-block";$("loginBtn").style.display="none";
+  $("signupBtn").textContent="خروج";$("signupBtn").onclick=async()=>{await db.auth.signOut();liveUser=null;liveProfile=null;updateUser();backendMessage("از حساب خارج شدی.")};
+ }else{
+  $("userPill").style.display="none";$("loginBtn").style.display="inline-block";
+  $("signupBtn").textContent="ثبت‌نام رایگان";$("signupBtn").onclick=()=>openAuth("signup");
+ }
+}
+async function liveAuthSubmit(e){
+ e.preventDefault();
+ if(!db){$("authNotice").textContent="برای فعال‌سازی حساب واقعی، ابتدا URL و کلید Supabase را در فایل وارد کن. راهنما همراه فایل است.";return}
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ $("authSubmit").disabled=true;
+ try{
+  if(authMode==="signup"){
+   const display_name=$("authName").value.trim()||email.split("@")[0];
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name}}});
+   if(error)throw error;
+   $("authNotice").textContent=data.session?"حساب ساخته شد و وارد شدی.":"ایمیل تأیید برایت ارسال شد؛ ایمیلت را بررسی کن.";
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+   $("authNotice").textContent="ورود موفق بود.";
+  }
+ }catch(err){$("authNotice").textContent=err.message||"خطا در ورود یا ثبت‌نام"}
+ finally{$("authSubmit").disabled=false}
+}
+async function refreshLiveSession(){
+ if(!db){backendMessage("حالت پیش‌نمایش: برای آنلاین‌شدن، Supabase را طبق راهنما متصل کن.");return}
+ const {data:{session}}=await db.auth.getSession();liveUser=session?.user||null;
+ if(liveUser){await loadLiveProfile();updateLiveHeader();await loadLiveFeed()}
+ else{liveProfile=null;updateLiveHeader();backendMessage("برای دیدن فید اجتماعی وارد حساب شو.")}
+ db.auth.onAuthStateChange(async(_event,session)=>{liveUser=session?.user||null;if(liveUser){await loadLiveProfile();updateLiveHeader();await loadLiveFeed()}else{liveProfile=null;updateLiveHeader();backendMessage("برای استفاده از امکانات اجتماعی وارد شو.")}});
+}
+async function loadLiveFeed(){
+ if(!db)return;
+ const {data,error}=await db.from("prompts").select("id,title,category,description,body,created_at,author_id,profiles(display_name)").eq("status","published").order("created_at",{ascending:false}).limit(40);
+ if(error){backendMessage("خطا در دریافت پرامپت‌ها: "+error.message);return}
+ const feed=$("socialFeed");feed.replaceChildren();
+ if(!data?.length){backendMessage("هنوز پرامپت عمومی منتشر نشده است.");return}
+ backendMessage("به دیتابیس آنلاین متصل هستی؛ محتوای منتشرشده برای همه اعضا قابل مشاهده است.");
+ for(const item of data){
+  const card=document.createElement("article");card.className="community-card";
+  const h=document.createElement("h3");h.textContent=item.title;card.append(h);
+  const meta=document.createElement("p");meta.textContent=`${item.category} · ${item.profiles?.display_name||"عضو Aiverse"}`;card.append(meta);
+  const desc=document.createElement("p");desc.textContent=item.description||"";card.append(desc);
+  const body=document.createElement("pre");body.textContent=item.body;card.append(body);
+  const row=document.createElement("div");row.className="panel-actions";card.append(row);
+  const like=document.createElement("button");like.className="btn";like.textContent="♡ لایک";like.onclick=async()=>{const {error}=await db.from("prompt_likes").upsert({prompt_id:item.id,user_id:liveUser.id},{onConflict:"prompt_id,user_id"});if(error)alert(error.message);else like.textContent="♥ لایک شد"};row.append(like);
+  const comment=document.createElement("button");comment.className="btn";comment.textContent="💬 نظر";comment.onclick=async()=>{const value=prompt("نظر خودت را بنویس:");if(!value?.trim())return;const {error}=await db.from("prompt_comments").insert({prompt_id:item.id,user_id:liveUser.id,body:value.trim()});if(error)alert(error.message);else alert("نظرت ثبت شد.")};row.append(comment);
+  const follow=document.createElement("button");follow.className="btn";follow.textContent="＋ دنبال‌کردن سازنده";follow.onclick=async()=>{if(item.author_id===liveUser.id){alert("این پروفایل خودته!");return}const {error}=await db.from("user_follows").upsert({follower_id:liveUser.id,following_id:item.author_id},{onConflict:"follower_id,following_id"});if(error)alert(error.message);else follow.textContent="✓ دنبال می‌کنی"};row.append(follow);
+  const report=document.createElement("button");report.className="btn ghost";report.textContent="گزارش";report.onclick=async()=>{const reason=prompt("دلیل گزارش را بنویس:");if(!reason?.trim())return;const {error}=await db.from("content_reports").insert({reporter_id:liveUser.id,prompt_id:item.id,reason:reason.trim()});if(error)alert(error.message);else alert("گزارش برای بررسی ارسال شد.")};row.append(report);
+  feed.append(card);
+ }
+}
+$("authForm").onsubmit=liveAuthSubmit;
+$("profileModal").onclick=e=>{if(e.target===$("profileModal"))$("profileModal").classList.remove("show")};
+$("closeProfile").onclick=()=>$("profileModal").classList.remove("show");
+$("editProfileBtn").onclick=()=>{if(!liveUser){openAuth("login");return} $("profileName").value=liveProfile?.display_name||liveUser.email.split("@")[0];$("profileBio").value=liveProfile?.bio||"";$("profileAvatar").value=liveProfile?.avatar_url||"";$("profileModal").classList.add("show")};
+$("profileForm").onsubmit=async e=>{e.preventDefault();if(!db||!liveUser)return;const patch={id:liveUser.id,display_name:$("profileName").value.trim(),bio:$("profileBio").value.trim(),avatar_url:$("profileAvatar").value.trim()||null,updated_at:new Date().toISOString()};const {error}=await db.from("profiles").upsert(patch);if(error){alert(error.message);return}await loadLiveProfile();updateLiveHeader();$("profileModal").classList.remove("show")};
+$("adminRefreshBtn").onclick=async()=>{if(!db||liveProfile?.role!=="admin"){alert("این بخش فقط برای مدیر سایت فعال است.");return}const {data,error}=await db.from("content_reports").select("id,reason,created_at,prompt_id").eq("status","open").order("created_at",{ascending:false});if(error){alert(error.message);return}if(!data.length){alert("گزارش باز وجود ندارد.");return}const choice=prompt(data.map((r,i)=>`${i+1}) ${r.reason}`).join("\n")+"\nشماره گزارش برای بستن را وارد کن:");const r=data[Number(choice)-1];if(r){const {error:err}=await db.from("content_reports").update({status:"reviewed"}).eq("id",r.id);alert(err?err.message:"گزارش بررسی‌شده علامت خورد.")}};
+$("uploadForm").onsubmit=async e=>{
+ if(!db){e.preventDefault();alert("انتشار آنلاین غیرفعال است؛ ابتدا Supabase را متصل کن.");return}
+ e.preventDefault();if(!liveUser){openAuth("login");return}
+ const payload={author_id:liveUser.id,title:$("promptTitle").value.trim(),category:$("promptCategory").value,description:$("promptDescription").value.trim(),body:$("promptBody").value.trim(),status:"published"};
+ const {error}=await db.from("prompts").insert(payload);if(error){alert(error.message);return}
+ e.target.reset();hideModal("uploadModal");await loadLiveFeed();alert("پرامپتت آنلاین منتشر شد!");
+};
+$("communityForm").onsubmit=async e=>{
+ if(!db){e.preventDefault();alert("ساخت گروه آنلاین غیرفعال است؛ ابتدا Supabase را متصل کن.");return}
+ e.preventDefault();if(!liveUser){openAuth("login");return}
+ const payload={owner_id:liveUser.id,type:$("communityType").value,name:$("communityName").value.trim(),category:$("communityCategory").value,description:$("communityDesc").value.trim(),is_public:true};
+ const {data,error}=await db.from("communities").insert(payload).select().single();if(error){alert(error.message);return}
+ // Owner membership is created securely by a database trigger; the browser cannot assign privileged roles.
+ e.target.reset();hideModal("communityModal");await searchPublicCommunities();alert("فضای آنلاین ساخته شد و در دیتابیس ثبت شد.");
+};
+
+// Public groups/channels discovery: maximum 100 rows, searchable and sortable.
+let discoveryTimer=null;
+function localPublicCommunities(){return readStore("promptik_communities").map(x=>({...x,isLocal:true,category:x.category||"عمومی",membersCount:Number(x.membersCount||1),description:x.desc||""}))}
+function sortDiscovery(items){const mode=$("discoverySort").value;return items.sort((a,b)=>{if(mode==="name_asc")return a.name.localeCompare(b.name,"fa");if(mode==="name_desc")return b.name.localeCompare(a.name,"fa");if(mode==="followers_asc")return (a.membersCount||0)-(b.membersCount||0);return (b.membersCount||0)-(a.membersCount||0)})}
+function renderDiscovery(items){const box=$("publicCommunityResults");box.replaceChildren();const count=$("discoveryCount");count.textContent=`${items.length} نتیجه (حداکثر ۱۰۰ مورد)`;if(!items.length){const p=el("p","موردی پیدا نشد. عبارت یا فیلترها رو تغییر بده.",box);p.className="empty";return}
+ items.forEach(item=>{const card=el("article","",box);card.className="community-card";el("div",item.type==="group"?"👥 گروه عمومی":"📢 کانال عمومی",card).className="meta";el("h3",item.name,card);el("p",item.description||item.desc||"بدون توضیحات",card);const details=el("div","",card);details.className="card-top";el("span",item.category||"عمومی",details).className="meta";el("span",`👤 ${(item.membersCount||0).toLocaleString("fa-IR")} دنبال‌کننده`,details).className="muted";const actions=el("div","",card);actions.className="panel-actions";const join=el("button",item.isMember?"عضو هستی ✓":"پیوستن",actions);join.className="btn primary";join.onclick=async()=>{if(!requireLogin())return;if(item.isLocal){const all=readStore("promptik_communities"),found=all.find(x=>x.id===item.id);if(found){found.joined=!found.joined;found.membersCount=Math.max(1,(found.membersCount||1)+(found.joined?1:-1));writeStore("promptik_communities",all);searchPublicCommunities()}return}if(!db||!liveUser){openAuth("login");return}if(item.isMember){const {error}=await db.from("community_members").delete().eq("community_id",item.id).eq("user_id",liveUser.id);if(error){alert(error.message);return}}else{const {error}=await db.from("community_members").upsert({community_id:item.id,user_id:liveUser.id,role:"member"},{onConflict:"community_id,user_id"});if(error){alert(error.message);return}}await searchPublicCommunities()};});
+}
+async function searchPublicCommunities(){const term=$("communitySearch").value.trim(),cat=$("discoveryCategory").value,type=$("discoveryType").value;let all=localPublicCommunities().filter(x=>(!term||x.name.toLocaleLowerCase().includes(term.toLocaleLowerCase()))&&(!cat||x.category===cat)&&(!type||x.type===type));
+ if(db){let query=db.from("communities").select("id,type,name,description,category,created_at").eq("is_public",true).limit(100);if(term)query=query.ilike("name",`%${term.replace(/[%_]/g,"\\$&")}%`);if(cat)query=query.eq("category",cat);if(type)query=query.eq("type",type);const {data,error}=await query;if(error){backendMessage("خطا در جست‌وجوی فضاهای عمومی: "+error.message)}else{const ids=(data||[]).map(x=>x.id);const {data:counts,error:countError}=await db.rpc("get_public_community_member_counts",{p_community_ids:ids});if(countError){backendMessage("خطا در دریافت آمار عمومی اعضا.")}const countMap=new Map((counts||[]).map(x=>[x.community_id,Number(x.member_count||0)]));const remote=(data||[]).map(x=>({ ...x,isLocal:false,membersCount:countMap.get(x.id)||0,description:x.description||""}));const seen=new Set(all.map(x=>String(x.id)));all=all.concat(remote.filter(x=>!seen.has(String(x.id))))}}
+ all=sortDiscovery(all).slice(0,100);renderDiscovery(all)}
+function scheduleDiscovery(){clearTimeout(discoveryTimer);discoveryTimer=setTimeout(searchPublicCommunities,220)}
+["communitySearch","discoveryCategory","discoveryType","discoverySort"].forEach(id=>$(id).addEventListener(id==="communitySearch"?"input":"change",scheduleDiscovery));
+$("clearDiscovery").onclick=()=>{$("communitySearch").value="";$("discoveryCategory").value="";$("discoveryType").value="";$("discoverySort").value="followers_desc";searchPublicCommunities()};
+searchPublicCommunities();
+
+refreshLiveSession();
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const UI={
+fa:{name:"فارسی",title:"ایده‌هات رو با <span>پرامپت درست</span> به نتیجه برسون",sub:"کتابخانه‌ای از پرامپت‌های کاربردی برای تولید محتوا، برنامه‌نویسی، یادگیری و خلاقیت. انتخاب کن، شخصی‌سازی کن و استفاده کن.",search:"دنبال چی هستی؟",copy:"کپی پرامپت",done:"کپی شد",fail:"متن رو دستی انتخاب کن",none:"چیزی پیدا نشد. کلمهٔ دیگه‌ای امتحان کن.",foot:"Aiverse — کتابخانه پرامپت‌های کاربردی",cats:["همه","برنامه‌نویسی","محتوا","درس","مارکتینگ","عکس"]},
+en:{name:"English",title:"Turn ideas into results with <span>better prompts</span>",sub:"A practical prompt library for content, coding, learning and creativity. Pick one, customize it and get going.",search:"What are you looking for?",copy:"Copy prompt",done:"Copied",fail:"Select the text manually",none:"Nothing found. Try another word.",foot:"Aiverse — Practical prompt library",cats:["All","Coding","Content","Study","Marketing","Images"]},
+ru:{name:"Русский",title:"Превращайте идеи в результат с помощью <span>точных промптов</span>",sub:"Библиотека промптов для контента, программирования, обучения и творчества.",search:"Что вы ищете?",copy:"Копировать промпт",done:"Скопировано",fail:"Выделите текст вручную",none:"Ничего не найдено. Попробуйте другое слово.",foot:"Aiverse — библиотека промптов",cats:["Все","Код","Контент","Учёба","Маркетинг","Картинки"]}};
+// cat, titles (fa,en,ru), prompt. {X} is the blank.
+const P=[
+[1,["رفع باگ","Fix a bug","Исправить баг"],"Act as a senior developer. Find the cause of this bug, explain it, and give a fixed version: {X}"],
+[1,["بررسی کد","Code review","Ревью кода"],"Review this code for bugs, security issues and readability. Order findings by severity: {X}"],
+[2,["سناریوی ویدیو کوتاه","Short video script","Сценарий короткого видео"],"Write a 30-second vertical video script about {X}. Open with a strong hook and end with one clear action."],
+[2,["ایدهٔ پست","Post ideas","Идеи постов"],"Give me 10 specific social media post ideas about {X}, each with a one-line hook."],
+[3,["توضیح ساده","Explain simply","Объяснить просто"],"Explain {X} to a beginner with one everyday example, then ask me 3 questions to check my understanding."],
+[4,["متن تبلیغ","Ad copy","Рекламный текст"],"Write 5 short ad variations for {X}. State the target audience and benefit for each."],
+[5,["عکس سینمایی","Cinematic image","Кинокадр"],"Cinematic photo of {X}, soft rim light, 35mm lens, shallow depth of field, rich colors, highly detailed."],
+[5,["لوگوی مینیمال","Minimal logo","Минимальный логотип"],"Minimal flat vector logo for {X}, simple geometric shapes, two colors, plain background."]];
+
+const $=id=>document.getElementById(id);
+let lang="fa",cat=0;
+try{const s=localStorage.getItem("lang");if(UI[s])lang=s}catch(e){}
+
+function el(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function chips(box,labels,active,pick){box.replaceChildren();labels.forEach((l,i)=>{const b=el("button",l,box);b.setAttribute("aria-pressed",i===active);b.onclick=()=>pick(i)})}
+
+function getFavorites(){try{return JSON.parse(localStorage.getItem("promptik_favorites")||"[]")}catch(e){return []}}
+function setFavorites(items){try{localStorage.setItem("promptik_favorites",JSON.stringify(items))}catch(e){}}
+function toast(message){const node=$("toast");if(!node)return;node.textContent=message;node.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove("show"),1900)}
+async function copyText(value){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();const ok=document.execCommand("copy");area.remove();if(!ok)throw new Error("copy failed")}toast(UI[lang].done||"کپی شد!");return true}catch(e){toast(UI[lang].fail||"کپی انجام نشد");return false}}
+function list(){
+  const t=UI[lang],i=["fa","en","ru"].indexOf(lang),q=$("q").value.trim().toLowerCase();
+  $("list").replaceChildren();
+  P.filter(([c,n,p])=>(!cat||c===cat)&&(n.join(" ")+" "+p).toLowerCase().includes(q)).forEach(([c,n,p],idx)=>{
+    const a=el("article","",$("list"));
+    const top=el("div","",a);top.className="card-top";const heading=el("div","",top);el("h2",n[i],heading);el("p",t.cats[c],heading);
+    const favs=getFavorites(),favoriteId=String(c)+":"+n[0];const star=el("button",favs.includes(favoriteId)?"★":"☆",top);star.className="star"+(favs.includes(favoriteId)?" active":"");star.title="ذخیره در علاقه‌مندی‌ها";star.setAttribute("aria-label","ذخیره پرامپت");star.setAttribute("aria-pressed",String(favs.includes(favoriteId)));
+    const pre=el("pre",p.replace("{X}","[topic]"),a);
+    const row=el("div","",a);row.className="row";
+    const b=el("button",t.copy,row);b.className="btn primary";
+    b.onclick=async()=>{if(await copyText(pre.textContent)){b.textContent=t.done;setTimeout(()=>b.textContent=t.copy,1400)}};
+    star.onclick=()=>{let saved=getFavorites();const on=saved.includes(favoriteId);saved=on?saved.filter(x=>x!==favoriteId):saved.concat(favoriteId);setFavorites(saved);star.classList.toggle("active",!on);star.textContent=on?"☆":"★";star.setAttribute("aria-pressed",String(!on));toast(on?"از علاقه‌مندی‌ها حذف شد":"به علاقه‌مندی‌ها اضافه شد")};
+  });
+  if(!$("list").children.length){const empty=el("p",t.none,$("list"));empty.className="empty";}
+}
+function render(){
+  const t=UI[lang],keys=Object.keys(UI);
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+  $("title").innerHTML=t.title;$("sub").textContent=t.sub;$("q").placeholder=t.search;$("foot").textContent=t.foot;
+  chips($("langs"),keys.map(k=>UI[k].name),keys.indexOf(lang),i=>{lang=keys[i];try{localStorage.setItem("lang",lang)}catch(e){}render()});
+  chips($("cats"),t.cats,cat,i=>{cat=i;render()});
+  list();
+}
+$("q").oninput=list;
+render();
+// Theme preference and compact mobile navigation
+try{if(localStorage.getItem("promptik_theme")==="light")document.body.classList.add("light")}catch(e){}
+function syncThemeButton(){const light=document.body.classList.contains("light"),b=$("themeToggle");if(b){b.textContent=light?"🌙":"☀️";b.title=light?"فعال‌کردن پوسته تیره":"فعال‌کردن پوسته روشن";b.setAttribute("aria-label",b.title)}}
+syncThemeButton();$("themeToggle").onclick=()=>{document.body.classList.toggle("light");try{localStorage.setItem("promptik_theme",document.body.classList.contains("light")?"light":"dark")}catch(e){}syncThemeButton()};
+$("mobileMenu").onclick=()=>{const nav=$("mainNav"),open=nav.classList.toggle("open");$("mobileMenu").setAttribute("aria-expanded",String(open));$("mobileMenu").textContent=open?"×":"☰"};
+$("mainNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("mainNav").classList.remove("open");$("mobileMenu").setAttribute("aria-expanded","false");$("mobileMenu").textContent="☰"}));
+
+// Front-end demo authentication (not production authentication)
+let authMode="login";
+function openAuth(mode){authMode=mode;$("authModal").classList.add("show");document.body.style.overflow="hidden";setAuthMode(mode)}
+function closeAuth(){$("authModal").classList.remove("show");document.body.style.overflow=""}
+function setAuthMode(mode){authMode=mode;$("tabLogin").classList.toggle("active",mode==="login");$("tabSignup").classList.toggle("active",mode==="signup");$("nameField").style.display=mode==="signup"?"block":"none";$("authTitle").textContent=mode==="signup"?"حساب رایگانت رو بساز":"خوش برگشتی!";$("authSubmit").textContent=mode==="signup"?"ساخت حساب":"ورود به حساب";$("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";$("authNotice").textContent="ورود امن با حساب واقعی انجام می‌شود. برای استفاده، اتصال Supabase باید فعال باشد."}
+function updateUser(){let u=null;try{u=JSON.parse(localStorage.getItem("promptik_user")||"null")}catch(e){}if(u){$("userPill").textContent="سلام، "+u.name;$("userPill").style.display="inline-block";$("loginBtn").style.display="none";$("signupBtn").textContent="خروج";$("signupBtn").onclick=()=>{localStorage.removeItem("promptik_user");updateUser()}}else{$("userPill").style.display="none";$("loginBtn").style.display="inline-block";$("signupBtn").textContent="ثبت‌نام رایگان";$("signupBtn").onclick=()=>openAuth("signup")}}
+$("loginBtn").onclick=()=>openAuth("login");$("signupBtn").onclick=()=>openAuth("signup");$("heroSignup").onclick=()=>openAuth("signup");$("closeModal").onclick=closeAuth;$("tabLogin").onclick=()=>setAuthMode("login");$("tabSignup").onclick=()=>setAuthMode("signup");$("authModal").onclick=e=>{if(e.target===$("authModal"))closeAuth()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAuth()});
+// Authentication is handled only by liveAuthSubmit (Supabase Auth).
+// Never create a client-side identity or treat localStorage as authentication.
+updateLiveHeader();
+
+// Local demo community spaces and user-submitted prompts
+function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){alert("فضای ذخیره‌سازی مرورگر پر شده یا در دسترس نیست.");return false}}
+function currentMember(){return liveUser ? {id:liveUser.id,name:liveProfile?.display_name||liveUser.email} : null}
+function requireLogin(){if(!db){alert("برای این قابلیت ابتدا اتصال امن Supabase را فعال کن.");return false}if(!liveUser){openAuth("login");$("authNotice").textContent="برای ادامه، با حساب واقعی خودت وارد شو.";return false}return true}
+function showModal(id){$(id).classList.add("show");document.body.style.overflow="hidden"}
+function hideModal(id){$(id).classList.remove("show");document.body.style.overflow=""}
+function renderCommunities(){
+  const box=$("communityList"),items=readStore("promptik_communities");box.replaceChildren();
+  if(!items.length){const p=el("p","هنوز گروه یا کانالی ساخته نشده؛ اولین نفر باش!",box);p.className="empty";return}
+  items.slice().reverse().forEach(item=>{
+    const card=el("div","",box);card.className="community-card";
+    el("div",item.type==="group"?"👥 گروه گفتگو":"📢 کانال",card).className="meta";
+    el("h3",item.name,card);el("p",item.desc||"بدون توضیحات",card);
+    const foot=el("div","",card);foot.className="card-top";
+    el("span",item.owner||"عضو Aiverse",foot).className="muted";
+    el("span",`👥 ${(Number(item.membersCount)||1).toLocaleString("fa-IR")} ${item.type==="channel"?"دنبال‌کننده":"عضو"}`,foot).className="meta";
+    const join=el("button",item.joined?"عضو شدی ✓":"پیوستن",card);join.className="btn";join.style.marginTop="12px";
+    join.onclick=()=>{if(!requireLogin())return;const all=readStore("promptik_communities");const found=all.find(x=>x.id===item.id);if(found){if(found.joined){if(found.owner===currentMember()?.name){toast("سازنده فضا عضو اصلی است و از شمارش حذف نمی‌شود.");return}found.joined=false;found.membersCount=Math.max(1,(Number(found.membersCount)||1)-1)}else{found.joined=true;found.membersCount=(Number(found.membersCount)||1)+1}writeStore("promptik_communities",all);renderCommunities();searchPublicCommunities()}};
+  });
+}
+function renderUserPrompts(){
+  const box=$("userPromptList"),items=readStore("promptik_user_prompts");box.replaceChildren();
+  if(!items.length){const p=el("p","هنوز پرامپتی از طرف کاربران منتشر نشده؛ اولین پرامپت رو تو منتشر کن!",box);p.className="empty";return}
+  items.slice().reverse().forEach(item=>{
+    const card=el("article","",box);const top=el("div","",card);top.className="card-top";
+    const heading=el("div","",top);el("h2",item.title,heading);el("p",item.category+" · "+(item.author||"عضو Aiverse"),heading);
+    const desc=el("p",item.description||"",card);desc.style.marginTop="8px";
+    const pre=el("pre",item.body,card);
+    const actions=el("div","",card);actions.className="row";
+    const copy=el("button","کپی پرامپت",actions);copy.className="btn primary";copy.onclick=()=>navigator.clipboard.writeText(item.body).then(()=>{copy.textContent="کپی شد";setTimeout(()=>copy.textContent="کپی پرامپت",1300)},()=>copy.textContent="کپی نشد");
+  });
+}
+function openCommunity(type){if(!requireLogin())return;$("communityType").value=type;updateCommunityMemberPreview();showModal("communityModal")}
+function updateCommunityMemberPreview(){const type=$("communityType").value;const label=type==="channel"?"دنبال‌کننده":"عضو";$("communityMemberPreview").textContent=`👤 تعداد ${label} پس از ساخت: ۱ نفر (شما، سازنده فضا)`}
+$("communityType").addEventListener("change",updateCommunityMemberPreview);
+$("createCommunityBtn").onclick=()=>openCommunity("group");
+$("createGroupBtn").onclick=()=>openCommunity("group");
+$("createChannelBtn").onclick=()=>openCommunity("channel");
+$("openUploadBtn").onclick=()=>{if(requireLogin())showModal("uploadModal")};
+$("closeCommunity").onclick=()=>hideModal("communityModal");
+$("closeUpload").onclick=()=>hideModal("uploadModal");
+$("communityModal").onclick=e=>{if(e.target===$("communityModal"))hideModal("communityModal")};
+$("uploadModal").onclick=e=>{if(e.target===$("uploadModal"))hideModal("uploadModal")};
+$("communityForm").onsubmit=async e=>{
+  e.preventDefault();if(!requireLogin())return;
+  const payload={owner_id:liveUser.id,type:$("communityType").value,name:$("communityName").value.trim(),category:$("communityCategory").value,description:$("communityDesc").value.trim(),is_public:true};
+  const {error}=await db.from("communities").insert(payload);
+  if(error){alert(error.message);return}
+  e.target.reset();hideModal("communityModal");await searchPublicCommunities();
+  toast(payload.type==="channel"?"کانال ساخته شد؛ شمارنده با ۱ دنبال‌کننده (سازنده) شروع می‌شود.":"گروه ساخته شد؛ شمارنده با ۱ عضو (سازنده) شروع می‌شود.");
+};
+$("uploadForm").onsubmit=e=>{
+  e.preventDefault();if(!requireLogin())return;
+  const user=currentMember(),items=readStore("promptik_user_prompts");
+  items.push({id:Date.now(),title:$("promptTitle").value.trim(),category:$("promptCategory").value,description:$("promptDescription").value.trim(),body:$("promptBody").value.trim(),author:user.name});
+  if(writeStore("promptik_user_prompts",items)){e.target.reset();hideModal("uploadModal");renderUserPrompts()}
+};
+renderCommunities();renderUserPrompts();
+
+// Interactive 3D particle globe: click to spin, drag to rotate
+try{
+  const box=$("scene"),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);
+  cam.position.z=6;
+  const gl=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  gl.setPixelRatio(Math.min(devicePixelRatio,2));box.append(gl.domElement);
+  const N=1600,pos=new Float32Array(N*3),col=new Float32Array(N*3),a=new THREE.Color("#9d7bff"),b=new THREE.Color("#4cc3ff");
+  for(let i=0;i<N;i++){
+    const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996;
+    pos.set([2.2*r*Math.cos(th),2.2*y,2.2*r*Math.sin(th)],i*3);
+    const c=a.clone().lerp(b,(y+1)/2);col.set([c.r,c.g,c.b],i*3);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const ball=new THREE.Points(g,new THREE.PointsMaterial({size:.035,vertexColors:true}));scene.add(ball);
+  const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let velocity=0,dragging=false,lastX=0,lastY=0,moved=false;
+  const draw=()=>gl.render(scene,cam);
+  const size=()=>{const w=Math.max(1,box.clientWidth),h=Math.max(1,box.clientHeight);gl.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
+  addEventListener("resize",size);size();
+  const canvas=gl.domElement;canvas.style.pointerEvents="auto";canvas.style.cursor="grab";canvas.setAttribute("aria-hidden","true");
+  canvas.addEventListener("pointerdown",e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId);canvas.style.cursor="grabbing"});
+  canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;ball.rotation.y+=dx*.009;ball.rotation.x+=dy*.009;velocity=dx*.001;lastX=e.clientX;lastY=e.clientY;draw()});
+  const release=()=>{if(!dragging)return;dragging=false;canvas.style.cursor="grab";if(!moved)velocity+=.095};
+  canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);
+  box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();velocity+=.16}});
+  (function loop(){if(!dragging){if(!reduceMotion)ball.rotation.y+=.0012;ball.rotation.y+=velocity;velocity*=.965;if(Math.abs(velocity)<.00015)velocity=0;}draw();requestAnimationFrame(loop)})();
+}catch(e){
+  console.warn("3D globe unavailable; showing CSS fallback",e);
+  const box=$("scene");
+  if(box){
+    const orb=document.createElement("div");orb.className="globe-fallback";orb.setAttribute("role","img");orb.setAttribute("aria-label","کره تعاملی Aiverse");box.appendChild(orb);
+    const toggle=()=>orb.classList.toggle("spinning");
+    orb.addEventListener("click",toggle);orb.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+    orb.tabIndex=0;orb.title="برای چرخش کلیک کن";
+  }
+}
+</script>
+</body>
+</html>
